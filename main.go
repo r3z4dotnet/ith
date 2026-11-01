@@ -4,7 +4,7 @@ import (
 	"log/slog"
 	"os"
 
-	"github.com/reztheperson/ith/internal/http"
+	"codeberg.org/r3z4/ith/internal/http"
 )
 
 func main() {

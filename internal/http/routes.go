@@ -5,14 +5,14 @@ import (
 
 	"github.com/a-h/templ"
 	"github.com/gorilla/mux"
-	"github.com/reztheperson/ith/internal/api"
-	"github.com/reztheperson/ith/internal/web"
-	"github.com/reztheperson/ith/internal/web/templates"
+	"codeberg.org/r3z4/ith/internal/auth"
+	"codeberg.org/r3z4/ith/internal/web"
+	"codeberg.org/r3z4/ith/internal/web/templates"
 )
 
 func setupAPIRoutes(r *mux.Router) {
-	r.HandleFunc("/api/login", api.Login).Methods("GET")
-	r.HandleFunc("/api/auth", api.Auth).Methods("GET")
+	r.HandleFunc("/api/login", auth.Login).Methods("GET")
+	r.HandleFunc("/api/auth", auth.Auth).Methods("GET")
 }
 
 func setupPageRoutes(r *mux.Router) {
