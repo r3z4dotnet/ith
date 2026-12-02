@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"log/slog"
 	"net/http"
+	"os"
 
 	"github.com/gorilla/mux"
 )
@@ -15,9 +16,15 @@ func Start() error {
 	setupAPIRoutes(r)
 	setupPageRoutes(r)
 
+	// Getting port
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
+
 	// Serving routes
-	slog.Info("App successfully started", "port", ":8080")
-	if err := http.ListenAndServe(":8080", r); err != nil {
+	slog.Info("App successfully started", "port", ":"+port)
+	if err := http.ListenAndServe(":"+port, r); err != nil {
 		return fmt.Errorf("serving http routes: %w", err)
 	}
 

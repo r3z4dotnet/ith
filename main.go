@@ -16,7 +16,7 @@ func main() {
 		}
 	*/
 
-	// Starting http
+	// Starting http server
 	if err := http.Start(); err != nil {
 		slog.Error("Failed to start http", "err", err)
 		os.Exit(1)
